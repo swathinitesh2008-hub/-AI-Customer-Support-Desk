@@ -32,7 +32,7 @@ function Register() {
 
         try {
             const response = await axios.post(
-                "http://localhost:3500/api/auth/register",
+                "https://ai-customer-support-desk.onrender.com/api/auth/register",
                 formData
             );
 

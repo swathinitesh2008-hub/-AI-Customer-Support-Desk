@@ -18,7 +18,7 @@ function Tickets() {
             const token = localStorage.getItem("token");
 
             const response = await axios.get(
-                "http://localhost:3500/api/tickets",
+                "https://ai-customer-support-desk.onrender.com/api/tickets",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`

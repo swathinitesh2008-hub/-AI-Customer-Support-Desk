@@ -24,7 +24,7 @@ function CustomerDashboard() {
             setLoading(true);
 
             const response = await axios.get(
-                "http://localhost:3500/api/tickets"
+                "https://ai-customer-support-desk.onrender.com/api/tickets"
             );
 
             setTickets(response.data.tickets || []);
@@ -56,7 +56,7 @@ function CustomerDashboard() {
 
         try {
             await axios.post(
-                "http://localhost:3500/api/tickets",
+                "https://ai-customer-support-desk.onrender.com/api/tickets",
                 formData
             );
 

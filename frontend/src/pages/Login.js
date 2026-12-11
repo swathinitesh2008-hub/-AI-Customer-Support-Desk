@@ -33,7 +33,7 @@ function Login() {
 
         try {
             const response = await axios.post(
-                "http://localhost:3500/api/auth/login",
+                "https://ai-customer-support-desk.onrender.com/api/auth/login",
                 formData
             );
 

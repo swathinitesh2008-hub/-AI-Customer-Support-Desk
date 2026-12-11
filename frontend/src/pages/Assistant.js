@@ -31,7 +31,7 @@ function Assistant() {
             const token = localStorage.getItem("token");
 
             const response = await axios.post(
-                "http://localhost:3500/api/ai/chat",
+                "https://ai-customer-support-desk.onrender.com/api/ai/chat",
                 { question: userQuestion },
                 {
                     headers: {

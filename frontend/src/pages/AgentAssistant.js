@@ -51,7 +51,7 @@ If the FAQ does not contain enough information, clearly mention that the agent s
 `;
 
             const response = await axios.post(
-                "http://localhost:3500/api/ai/chat",
+                "https://ai-customer-support-desk.onrender.com/api/ai/chat",
                 { question },
                 {
                     headers: {
