@@ -1,0 +1,2452 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fb;
+    color: #202b3c;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* AUTHENTICATION */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 42px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(35, 55, 100, 0.09);
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #172554;
+}
+
+.auth-card > p {
+    color: #7b8496;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-card label {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.auth-card input {
+    padding: 14px;
+    border: 1px solid #dce2ed;
+    border-radius: 9px;
+    margin-bottom: 19px;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.auth-card button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.auth-card button:hover {
+    background: #4338ca;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 13px;
+    color: #737d90;
+}
+
+.auth-link a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-message {
+    color: #dc2626 !important;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.success-message {
+    color: #16a34a !important;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* MAIN APPLICATION LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #172554;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px;
+    min-height: 100vh;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #6366f1;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.sidebar-brand h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.sidebar-brand span {
+    font-size: 10px;
+    color: #a5b4fc;
+}
+
+.sidebar-heading {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 1.2px;
+    margin: 0 10px 15px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.sidebar-link span {
+    font-size: 18px;
+}
+
+.sidebar-link:hover {
+    background: #293b70;
+    color: white;
+}
+
+.sidebar-link.active {
+    background: #4f46e5;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 5px;
+    border-top: 1px solid #334477;
+    margin-top: 25px;
+}
+
+.profile-avatar {
+    width: 37px;
+    height: 37px;
+    background: #818cf8;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-info strong {
+    font-size: 12px;
+}
+
+.profile-info span {
+    color: #a5b4fc;
+    font-size: 10px;
+}
+
+.logout-button {
+    width: 100%;
+    border: 1px solid #475569;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.logout-button:hover {
+    background: #293b70;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 82px;
+    background: white;
+    border-bottom: 1px solid #e8ebf2;
+    padding: 17px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar h3 {
+    font-size: 16px;
+    color: #172554;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: #8992a3;
+    margin-top: 5px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.page-content {
+    padding: 32px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    padding: 15px 5px;
+}
+
+.dashboard h1 {
+    font-size: 27px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.dashboard h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.dashboard p {
+    color: #8490a3;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.dashboard button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 5px 10px 5px 0;
+}
+
+.dashboard button:hover {
+    background: #4338ca;
+}
+
+/* AI ASSISTANT */
+
+.assistant-page {
+    min-height: calc(100vh - 150px);
+    padding: 10px;
+    background: transparent;
+}
+
+.assistant-container {
+    max-width: 1000px;
+    height: calc(100vh - 190px);
+    min-height: 480px;
+    margin: auto;
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(30, 41, 59, 0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.assistant-header {
+    background: #fff;
+    color: #172554;
+    padding: 22px 25px;
+    border-bottom: 1px solid #e8ebf2;
+}
+
+.assistant-header h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.assistant-header p {
+    font-size: 12px;
+    color: #8490a3;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.chat-message {
+    max-width: 75%;
+    padding: 13px 17px;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+.chat-message.ai {
+    background: #f1f3ff;
+    color: #27345a;
+    align-self: flex-start;
+}
+
+.chat-message.user {
+    background: #4f46e5;
+    color: white;
+    align-self: flex-end;
+}
+
+.message-label {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.message-text {
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px;
+    border-top: 1px solid #e8ebf2;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #dce2ed;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+}
+
+.chat-input-area input:focus {
+    border-color: #6366f1;
+}
+
+.chat-input-area button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 9px;
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.chat-input-area button:hover {
+    background: #4338ca;
+}
+
+.chat-input-area button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar-heading {
+        width: 100%;
+    }
+
+    .sidebar-link {
+        margin: 0;
+        padding: 10px;
+    }
+
+    .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .profile-card {
+        flex: 1;
+        margin: 0;
+        padding: 8px 0;
+        border-top: none;
+    }
+
+    .logout-button {
+        width: auto;
+        padding: 10px 15px;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .assistant-container {
+        height: 70vh;
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    .auth-card {
+        padding: 28px;
+    }
+}
+
+/* TICKET MANAGEMENT */
+
+.tickets-page {
+    padding: 10px 5px;
+}
+
+.tickets-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.tickets-heading h1 {
+    font-size: 25px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.tickets-heading p {
+    font-size: 13px;
+    color: #8490a3;
+}
+
+.tickets-heading button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 600;
+}
+
+.ticket-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.ticket-summary-card {
+    background: white;
+    border: 1px solid #e8ebf2;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.ticket-summary-card span {
+    color: #8490a3;
+    font-size: 12px;
+}
+
+.ticket-summary-card h2 {
+    color: #172554;
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+.tickets-table-container {
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tickets-table-heading {
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8ebf2;
+}
+
+.tickets-table-heading h3 {
+    font-size: 15px;
+    color: #172554;
+}
+
+.tickets-table-heading span {
+    color: #8490a3;
+    font-size: 12px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tickets-table th {
+    background: #f8f9fc;
+    padding: 15px;
+    font-size: 11px;
+    color: #8490a3;
+    text-transform: uppercase;
+}
+
+.tickets-table td {
+    padding: 17px 15px;
+    border-top: 1px solid #edf0f5;
+    font-size: 12px;
+    color: #475569;
+}
+
+.tickets-table td strong,
+.tickets-table td small {
+    display: block;
+}
+
+.tickets-table td strong {
+    color: #263653;
+    margin-bottom: 5px;
+}
+
+.tickets-table td small {
+    color: #94a3b8;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticket-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-open {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-in-progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-resolved,
+.status-closed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.ticket-message,
+.ticket-error {
+    padding: 35px;
+    text-align: center;
+    font-size: 13px;
+    color: #8490a3;
+}
+
+.ticket-error {
+    color: #dc2626;
+}
+
+@media (max-width: 900px) {
+    .ticket-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .ticket-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .tickets-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+.available-ticket-count {
+    background: white;
+    border: 1px solid #e8ebf2;
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    color: #64748b;
+}
+
+.available-ticket-count strong {
+    font-size: 25px;
+    color: #4f46e5;
+}
+
+.ticket-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.ticket-card {
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.ticket-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.ticket-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.open-status {
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ticket-card h2 {
+    color: #172554;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.ticket-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.ticket-customer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-top: 1px solid #edf0f5;
+    padding-top: 16px;
+}
+
+.ticket-customer strong {
+    color: #172554;
+    font-size: 12px;
+}
+
+.ticket-customer span {
+    color: #475569;
+    font-size: 13px;
+}
+
+.ticket-customer small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ticket-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ticket-card-bottom span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ticket-card-bottom button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.no-tickets {
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 14px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.no-tickets h2 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.no-tickets p {
+    color: #8490a3;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .ticket-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LOGIN ROLE SELECTION */
+
+.role-heading {
+    margin: 25px 0 15px;
+    text-align: center;
+}
+
+.login-role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.login-role-card {
+    border: 2px solid #eeeeee;
+    border-radius: 14px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-role-card:hover {
+    border-color: #c62828;
+    transform: translateY(-3px);
+}
+
+.login-role-card.selected {
+    border-color: #c62828;
+    background: #fff1f1;
+}
+
+.role-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.login-role-card h3 {
+    margin: 5px 0;
+    color: #333333;
+}
+
+.login-role-card p {
+    font-size: 12px;
+    color: #777777;
+    margin: 5px 0;
+}
+
+@media (max-width: 480px) {
+    .login-role-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CUSTOMER REGISTRATION ROLE INFO */
+
+.register-role-info {
+    background: #fff1f1;
+    border: 1px solid #f3cccc;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.register-role-info .role-icon {
+    font-size: 30px;
+}
+
+.register-role-info h3 {
+    color: #b71c1c;
+    margin: 8px 0;
+}
+
+.register-role-info p {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   MODERN SAAS DESIGN THEME
+===================================== */
+
+:root {
+    --primary: #14b8a6;
+    --primary-dark: #0f9488;
+    --navy: #172554;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e8edf4;
+    --lavender: #f1efff;
+    --shadow: 0 8px 30px rgba(30, 41, 59, 0.06);
+}
+
+/* GENERAL */
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+button {
+    transition: all 0.25s ease;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: linear-gradient(180deg, #172554, #1e293b);
+    box-shadow: 5px 0 25px rgba(15, 23, 42, 0.08);
+}
+
+.brand-icon {
+    background: linear-gradient(135deg, #2dd4bf, #0f9488);
+    box-shadow: 0 5px 15px rgba(20, 184, 166, 0.25);
+}
+
+.sidebar-link {
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    box-shadow: 0 5px 15px rgba(20,184,166,0.2);
+}
+
+/* TOPBAR */
+
+.topbar {
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h3 {
+    color: var(--navy);
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    padding: 35px;
+}
+
+.dashboard h1,
+.tickets-heading h1 {
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.dashboard p,
+.tickets-heading p {
+    color: #666666;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+
+.dashboard button,
+.tickets-heading button,
+.ticket-card-bottom button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(20,184,166,0.16);
+}
+
+.dashboard button:hover,
+.tickets-heading button:hover,
+.ticket-card-bottom button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(20,184,166,0.25);
+}
+
+/* AUTHENTICATION */
+
+.auth-container {
+    background:
+        radial-gradient(circle at top left, #d9f5f0, transparent 40%),
+        radial-gradient(circle at bottom right, #e8e4ff, transparent 40%),
+        #f8fafc;
+}
+
+.auth-card {
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(30,41,59,0.09);
+}
+
+.auth-card h1 {
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.auth-card input {
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    transition: 0.2s ease;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.1);
+}
+
+.auth-card button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    border-radius: 11px;
+}
+
+.auth-card button:hover {
+    background: #0f9488;
+    transform: translateY(-2px);
+}
+
+.auth-link a {
+    color: var(--primary-dark);
+}
+
+/* ROLE SELECTION */
+
+.login-role-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    background: white;
+}
+
+.login-role-card:hover {
+    border-color: var(--primary);
+    background: #f0fdfa;
+}
+
+.login-role-card.selected {
+    border-color: var(--primary);
+    background: #ecfdf9;
+    box-shadow: 0 5px 18px rgba(20,184,166,0.10);
+}
+
+.login-role-card h3 {
+    color: var(--navy);
+}
+
+.login-role-card p {
+    color: var(--muted);
+}
+
+.register-role-info {
+    background: var(--lavender);
+    border: 1px solid #e4ddff;
+    border-radius: 15px;
+}
+
+.register-role-info h3 {
+    color: #5145a5;
+}
+
+/* TICKETS */
+
+.ticket-summary-card,
+.tickets-table-container,
+.ticket-card,
+.available-ticket-count,
+.no-tickets {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.ticket-summary-card,
+.ticket-card {
+    transition: all 0.25s ease;
+}
+
+.ticket-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(30,41,59,0.08);
+}
+
+.ticket-card:hover {
+    border-color: #b8eee5;
+    box-shadow: 0 12px 30px rgba(20,184,166,0.08);
+}
+
+.ticket-summary-card h2 {
+    color: var(--navy);
+}
+
+.ticket-card h2 {
+    color: var(--navy);
+}
+
+.available-ticket-count strong {
+    color: var(--primary-dark);
+}
+
+.tickets-table th {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.tickets-table td {
+    color: #475569;
+}
+
+/* AI ASSISTANT */
+
+.assistant-container {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.assistant-header {
+    background: linear-gradient(120deg, #ffffff, #f3f1ff);
+}
+
+.assistant-header h2 {
+    color: var(--navy);
+}
+
+.chat-message.ai {
+    background: var(--lavender);
+    border: 1px solid #e7e2ff;
+    border-radius: 15px 15px 15px 4px;
+}
+
+.chat-message.user {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    border-radius: 15px 15px 4px 15px;
+}
+
+.chat-input-area input {
+    border-radius: 12px;
+}
+
+.chat-input-area input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(20,184,166,0.1);
+}
+
+.chat-input-area button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    border-radius: 11px;
+}
+
+/* SMOOTH SCROLLBAR */
+
+.chat-messages,
+.table-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .page-content {
+        padding: 18px;
+    }
+
+    .auth-card {
+        padding: 28px;
+    }
+
+    .tickets-heading {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   CUSTOMER DASHBOARD - MODERN SAAS DESIGN
+========================================= */
+
+.customer-dashboard {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+/* WELCOME SECTION */
+
+.customer-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    margin-bottom: 28px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #ffffff, #e9faf6);
+    border: 1px solid #dff3ee;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+}
+
+.customer-welcome h1 {
+    color: #172554;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.customer-welcome p {
+    color: #666666;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* WELCOME BUTTON */
+
+.customer-welcome button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(20, 184, 166, 0.18);
+}
+
+.customer-welcome button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
+}
+
+/* STATISTICS */
+
+.customer-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.customer-stat-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 17px;
+    padding: 25px;
+    box-shadow: 0 6px 22px rgba(30, 41, 59, 0.04);
+    transition: 0.25s ease;
+}
+
+.customer-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(30, 41, 59, 0.08);
+}
+
+.customer-stat-card h3 {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.customer-stat-card h2 {
+    color: #172554;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* MAIN CONTENT GRID */
+
+.customer-content-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.5fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* CREATE TICKET FORM */
+
+.customer-form-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+}
+
+.customer-form-card h2 {
+    color: #172554;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.customer-form-card p {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.customer-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.customer-form-card label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.customer-form-card input,
+.customer-form-card textarea,
+.customer-form-card select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.customer-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.customer-form-card input:focus,
+.customer-form-card textarea:focus,
+.customer-form-card select:focus {
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.customer-form-card button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.customer-form-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(20, 184, 166, 0.2);
+}
+
+/* SUCCESS AND ERROR */
+
+.customer-dashboard .success-message,
+.customer-dashboard .error-message {
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.customer-dashboard .success-message {
+    background: #ecfdf5;
+    color: #047857 !important;
+}
+
+.customer-dashboard .error-message {
+    background: #fef2f2;
+    color: #dc2626 !important;
+}
+
+/* MY TICKETS */
+
+.customer-ticket-list {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+}
+
+.customer-ticket-list h2 {
+    color: #172554;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.customer-ticket-list > p {
+    color: #666666;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.customer-ticket-item {
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    padding: 19px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    transition: 0.25s ease;
+}
+
+.customer-ticket-item:hover {
+    border-color: #99e5d9;
+    background: #fbfefd;
+    transform: translateY(-2px);
+}
+
+.customer-ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.customer-ticket-heading h3 {
+    color: #172554;
+    font-size: 15px;
+}
+
+.customer-ticket-item p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.customer-ticket-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f5;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.customer-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* EMPTY STATE */
+
+.customer-empty {
+    padding: 45px 20px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+}
+
+.customer-empty h3 {
+    color: #334155;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.customer-empty p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .customer-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .customer-dashboard {
+        padding: 5px;
+    }
+
+    .customer-welcome {
+        padding: 23px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .customer-welcome h1 {
+        font-size: 24px;
+    }
+
+    .customer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-form-card,
+    .customer-ticket-list {
+        padding: 20px;
+    }
+}
+
+/* AGENT DASHBOARD */
+
+.agent-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #ffffff, #ecfdf9);
+    border: 1px solid #e2f3ef;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+}
+
+.agent-welcome h1 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.agent-welcome p {
+    color: #666666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.agent-avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2dd4bf, #0f9488);
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(20, 184, 166, 0.2);
+}
+
+.agent-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.agent-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+    transition: 0.25s ease;
+}
+
+.agent-card:hover {
+    transform: translateY(-5px);
+    border-color: #99e5d9;
+    box-shadow: 0 12px 30px rgba(20, 184, 166, 0.09);
+}
+
+.agent-card h2 {
+    color: #172554;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.agent-card p {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+.agent-card button {
+    margin: 0;
+}
+
+.agent-info {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.04);
+}
+
+.agent-info h2 {
+    color: #172554;
+    margin-bottom: 18px;
+}
+
+.agent-info ul {
+    padding-left: 22px;
+}
+
+.agent-info li {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 2;
+}
+
+@media (max-width: 800px) {
+    .agent-dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .agent-welcome {
+        padding: 22px;
+    }
+
+    .agent-welcome h1 {
+        font-size: 23px;
+    }
+
+    .agent-avatar {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+}
+
+/* =====================================
+   PREMIUM LOGIN & REGISTER DESIGN
+===================================== */
+
+.auth-container {
+    background:
+        radial-gradient(circle at 15% 20%, #d5f5ee 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #e7e2ff 0, transparent 35%),
+        #f8fafc;
+    padding: 30px 20px;
+}
+
+.auth-card {
+    max-width: 460px;
+    padding: 42px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 20px 60px rgba(30,41,59,0.09);
+    animation: authAppear 0.5s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card h1 {
+    font-size: 29px;
+    letter-spacing: -0.8px;
+    color: #172554;
+}
+
+.auth-card > p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.auth-card label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-card input {
+    background: #fbfcfe;
+    padding: 14px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    transition: all 0.25s ease;
+}
+
+.auth-card input:hover {
+    border-color: #cbd5e1;
+}
+
+.auth-card input:focus {
+    background: white;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.1);
+}
+
+.auth-card button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    padding: 14px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(20,184,166,0.18);
+    transition: all 0.25s ease;
+}
+
+.auth-card button:hover {
+    background: linear-gradient(135deg, #0f9488, #0d8177);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20,184,166,0.25);
+}
+
+.auth-link {
+    color: #64748b;
+}
+
+.auth-link a {
+    color: #0f9488;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* ROLE CARDS */
+
+.login-role-options {
+    gap: 16px;
+}
+
+.login-role-card {
+    padding: 22px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #e8edf4;
+    transition: all 0.25s ease;
+}
+
+.login-role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20,184,166,0.08);
+}
+
+.login-role-card.selected {
+    border-color: #14b8a6;
+    background: #effcf9;
+    box-shadow: 0 5px 18px rgba(20,184,166,0.1);
+}
+
+.role-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.login-role-card h3 {
+    font-size: 15px;
+    color: #172554;
+}
+
+.login-role-card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* REGISTRATION INFO */
+
+.register-role-info {
+    background: linear-gradient(120deg, #effcf9, #f3f1ff);
+    border: 1px solid #dceeea;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.register-role-info h3 {
+    color: #0f766e;
+}
+
+.register-role-info p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 27px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}
+
+/* =====================================
+   PREMIUM LOGIN & REGISTER DESIGN
+===================================== */
+
+.auth-container {
+    background:
+        radial-gradient(circle at 15% 20%, #d5f5ee 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #e7e2ff 0, transparent 35%),
+        #f8fafc;
+    padding: 30px 20px;
+}
+
+.auth-card {
+    max-width: 460px;
+    padding: 42px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 20px 60px rgba(30,41,59,0.09);
+    animation: authAppear 0.5s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card h1 {
+    font-size: 29px;
+    letter-spacing: -0.8px;
+    color: #172554;
+}
+
+.auth-card > p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.auth-card label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-card input {
+    background: #fbfcfe;
+    padding: 14px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    transition: all 0.25s ease;
+}
+
+.auth-card input:hover {
+    border-color: #cbd5e1;
+}
+
+.auth-card input:focus {
+    background: white;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.1);
+}
+
+.auth-card button {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    padding: 14px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(20,184,166,0.18);
+    transition: all 0.25s ease;
+}
+
+.auth-card button:hover {
+    background: linear-gradient(135deg, #0f9488, #0d8177);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20,184,166,0.25);
+}
+
+.auth-link {
+    color: #64748b;
+}
+
+.auth-link a {
+    color: #0f9488;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* ROLE CARDS */
+
+.login-role-options {
+    gap: 16px;
+}
+
+.login-role-card {
+    padding: 22px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #e8edf4;
+    transition: all 0.25s ease;
+}
+
+.login-role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20,184,166,0.08);
+}
+
+.login-role-card.selected {
+    border-color: #14b8a6;
+    background: #effcf9;
+    box-shadow: 0 5px 18px rgba(20,184,166,0.1);
+}
+
+.role-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.login-role-card h3 {
+    font-size: 15px;
+    color: #172554;
+}
+
+.login-role-card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* REGISTRATION INFO */
+
+.register-role-info {
+    background: linear-gradient(120deg, #effcf9, #f3f1ff);
+    border: 1px solid #dceeea;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.register-role-info h3 {
+    color: #0f766e;
+}
+
+.register-role-info p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 27px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+}
+
+/* =====================================
+   PREMIUM AI ASSISTANT INTERFACE
+===================================== */
+
+.assistant-page {
+    padding: 15px;
+    min-height: calc(100vh - 150px);
+}
+
+.assistant-container {
+    max-width: 1050px;
+    height: calc(100vh - 190px);
+    min-height: 520px;
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(30, 41, 59, 0.06);
+}
+
+/* CHAT HEADER */
+
+.assistant-header {
+    padding: 25px 30px;
+    background: linear-gradient(120deg, #ffffff, #effcf9);
+    border-bottom: 1px solid #e8edf4;
+}
+
+.assistant-header h2 {
+    color: #172554;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.assistant-header p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CHAT AREA */
+
+.chat-messages {
+    padding: 30px;
+    gap: 22px;
+    background: #fafbfe;
+}
+
+.chat-message {
+    max-width: 75%;
+    padding: 16px 19px;
+    border-radius: 17px;
+    line-height: 1.7;
+    box-shadow: 0 3px 12px rgba(30, 41, 59, 0.035);
+    animation: messageAppear 0.25s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* AI MESSAGE */
+
+.chat-message.ai {
+    background: #f0edff;
+    color: #37305f;
+    border: 1px solid #e5e0ff;
+    border-radius: 17px 17px 17px 5px;
+    align-self: flex-start;
+}
+
+/* USER MESSAGE */
+
+.chat-message.user {
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    color: #ffffff;
+    border-radius: 17px 17px 5px 17px;
+    align-self: flex-end;
+}
+
+/* MESSAGE LABEL */
+
+.message-label {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+}
+
+.chat-message.ai .message-label {
+    color: #6556b3;
+}
+
+.chat-message.user .message-label {
+    color: #d5fffa;
+}
+
+/* MESSAGE TEXT */
+
+.message-text {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* MESSAGE INPUT */
+
+.chat-input-area {
+    padding: 20px 25px;
+    background: #ffffff;
+    border-top: 1px solid #e8edf4;
+    align-items: center;
+}
+
+.chat-input-area input {
+    padding: 15px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.chat-input-area input:focus {
+    background: #ffffff;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.09);
+}
+
+.chat-input-area input::placeholder {
+    color: #94a3b8;
+}
+
+.chat-input-area button {
+    padding: 14px 25px;
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.chat-input-area button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(20,184,166,0.2);
+}
+
+.chat-input-area button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE CHAT */
+
+@media (max-width: 650px) {
+    .assistant-page {
+        padding: 5px;
+    }
+
+    .assistant-container {
+        height: 75vh;
+        min-height: 450px;
+        border-radius: 15px;
+    }
+
+    .assistant-header {
+        padding: 20px;
+    }
+
+    .chat-messages {
+        padding: 18px;
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    .chat-input-area {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .chat-input-area button {
+        padding: 13px;
+    }
+}
+
+/* =====================================
+   AGENT AI COPILOT - PREMIUM DESIGN
+===================================== */
+
+.agent-assistant-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+/* PAGE HEADER */
+
+.agent-assistant-header {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #ffffff, #ecfdf9);
+    border: 1px solid #dff3ee;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(30,41,59,0.04);
+}
+
+.agent-assistant-header h1 {
+    color: #172554;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.agent-assistant-header p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* SELECTED TICKET */
+
+.selected-ticket-info {
+    background: white;
+    border: 1px solid #dceeea;
+    border-left: 4px solid #14b8a6;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 18px rgba(30,41,59,0.04);
+}
+
+.selected-ticket-info h2,
+.selected-ticket-info h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.selected-ticket-info p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* MAIN COPILOT CARD */
+
+.agent-assistant-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(30,41,59,0.05);
+}
+
+.agent-assistant-card h2 {
+    color: #172554;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.agent-assistant-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.agent-assistant-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.agent-assistant-card label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.agent-assistant-card input,
+.agent-assistant-card textarea,
+.agent-assistant-card select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #fbfcfe;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.agent-assistant-card textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.agent-assistant-card input:focus,
+.agent-assistant-card textarea:focus,
+.agent-assistant-card select:focus {
+    border-color: #14b8a6;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.09);
+}
+
+/* GENERATE BUTTON */
+
+.agent-assistant-card button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #14b8a6, #0f9488);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.agent-assistant-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(20,184,166,0.2);
+}
+
+/* AI SUGGESTION */
+
+.ai-suggestion {
+    margin-top: 28px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f1efff, #f8f7ff);
+    border: 1px solid #e5e0ff;
+    border-radius: 17px;
+    animation: suggestionAppear 0.35s ease;
+}
+
+@keyframes suggestionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-suggestion h2,
+.ai-suggestion h3 {
+    color: #5145a5;
+    margin-bottom: 15px;
+}
+
+.ai-suggestion p {
+    color: #4b4870;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ERROR MESSAGE */
+
+.agent-assistant-page .error-message {
+    padding: 13px;
+    background: #fef2f2;
+    color: #dc2626 !important;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .agent-assistant-page {
+        padding: 5px;
+    }
+
+    .agent-assistant-header,
+    .agent-assistant-card {
+        padding: 21px;
+    }
+
+    .agent-assistant-header h1 {
+        font-size: 23px;
+    }
+
+    .selected-ticket-info {
+        padding: 18px;
+    }
+
+    .ai-suggestion {
+        padding: 18px;
+    }
+}
